@@ -248,61 +248,101 @@
       border-top: 1px solid #e2e8f0;
     }
 
-    .detail-records { padding: 0 20px 16px 62px; }
-
-    .detail-record {
-      background: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      overflow: hidden;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    /* 橫向滑動表格容器 */
+    .detail-table-wrap {
+      overflow-x: auto;
+      padding: 0 20px 16px 62px;
+      -webkit-overflow-scrolling: touch;
     }
-    .detail-record:last-child { margin-bottom: 0; }
+    .detail-table-wrap::-webkit-scrollbar {
+      height: 6px;
+    }
+    .detail-table-wrap::-webkit-scrollbar-track {
+      background: #f0f4f8;
+      border-radius: 3px;
+    }
+    .detail-table-wrap::-webkit-scrollbar-thumb {
+      background: #a0aec0;
+      border-radius: 3px;
+    }
+    .detail-table-wrap::-webkit-scrollbar-thumb:hover {
+      background: #718096;
+    }
 
-    .record-title-bar {
+    .detail-table {
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 100%;
+      white-space: nowrap;
+    }
+
+    /* 第一欄（欄位名稱）固定在左側 */
+    .detail-table th.col-label {
       background: #2b6cb0;
       color: white;
-      padding: 8px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .record-title-bar .rec-time {
-      opacity: 0.8;
-      font-weight: 400;
+      padding: 9px 14px;
       font-size: 12px;
-    }
-
-    .record-fields {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    }
-
-    .record-field {
-      padding: 10px 14px;
-      border-bottom: 1px solid #f0f4f8;
-      border-right: 1px solid #f0f4f8;
-    }
-
-    .field-label {
-      font-size: 11px;
       font-weight: 700;
-      color: #718096;
-      margin-bottom: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-
-    .field-value {
-      font-size: 13px;
-      color: #2d3748;
-      line-height: 1.6;
+      text-align: left;
+      border: 1px solid #2563a8;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      min-width: 160px;
+      max-width: 220px;
+      white-space: normal;
       word-break: break-word;
     }
-    .field-value.empty { color: #a0aec0; font-style: italic; }
+
+    /* 記錄欄（每筆記錄一欄）標題 */
+    .detail-table th.col-rec {
+      background: #1a365d;
+      color: white;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid #153054;
+      min-width: 180px;
+    }
+
+    /* 資料格 */
+    .detail-table td {
+      padding: 9px 14px;
+      border: 1px solid #e2e8f0;
+      vertical-align: top;
+      background: white;
+      color: #2d3748;
+      line-height: 1.5;
+      word-break: break-word;
+      white-space: normal;
+      min-width: 180px;
+      max-width: 300px;
+    }
+    .detail-table td.empty-cell {
+      color: #a0aec0;
+      font-style: italic;
+    }
+    .detail-table tr:nth-child(even) td { background: #f7fafc; }
+    .detail-table tr:hover td { background: #ebf8ff; }
+
+    /* 固定第一欄資料格 */
+    .detail-table td.col-label {
+      background: #edf2f7;
+      color: #4a5568;
+      font-weight: 600;
+      font-size: 12px;
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      border-right: 2px solid #cbd5e0;
+      white-space: normal;
+      word-break: break-word;
+      min-width: 160px;
+      max-width: 220px;
+    }
+    .detail-table tr:nth-child(even) td.col-label { background: #e2e8f0; }
+    .detail-table tr:hover td.col-label { background: #bee3f8; }
 
     .empty-state {
       text-align: center;
@@ -532,9 +572,9 @@
           <div class="emp-count-badge">📚 ${cnt} 次課程記錄</div>
         </div>
         <div class="emp-detail" id="${id}-detail">
-          <div class="detail-header">詳細記錄（共 ${cnt} 筆）</div>
-          <div class="detail-records">
-            ${g.records.map((rec, ri) => renderRecord(rec, ri + 1)).join('')}
+          <div class="detail-header">詳細記錄（共 ${cnt} 筆），可左右滑動查看所有記錄</div>
+          <div class="detail-table-wrap">
+            ${renderDetailTable(g.records)}
           </div>
         </div>
       </div>`;
@@ -542,22 +582,34 @@
     container.innerHTML = html;
   }
 
-  function renderRecord(row, idx) {
-    const time = row[headers[COL.TIME]] || '';
-    const fieldsHtml = headers.map(h => {
-      const val = row[h] || '';
-      return `<div class="record-field">
-        <div class="field-label">${escHtml(h)}</div>
-        <div class="field-value${val ? '' : ' empty'}">${val ? escHtml(val) : '（未填寫）'}</div>
-      </div>`;
-    }).join('');
-    return `<div class="detail-record">
-      <div class="record-title-bar">
-        <span>📝 第 ${idx} 筆</span>
-        <span class="rec-time">${escHtml(time)}</span>
-      </div>
-      <div class="record-fields">${fieldsHtml}</div>
-    </div>`;
+  function renderDetailTable(records) {
+    // 橫向表格：第一欄為欄位名稱（固定），往右每一欄為一筆記錄
+    let html = '<table class="detail-table">';
+
+    // 表頭列：欄位標籤 + 各筆記錄標籤
+    html += '<thead><tr>';
+    html += '<th class="col-label">欄位</th>';
+    records.forEach((rec, i) => {
+      const time = rec[headers[COL.TIME]] || '';
+      html += `<th class="col-rec">📝 第 ${i + 1} 筆<br><span style="font-weight:400;font-size:11px;opacity:0.85">${escHtml(time)}</span></th>`;
+    });
+    html += '</tr></thead>';
+
+    // 資料列：每一行為一個欄位
+    html += '<tbody>';
+    headers.forEach(h => {
+      html += '<tr>';
+      html += `<td class="col-label">${escHtml(h)}</td>`;
+      records.forEach(rec => {
+        const val = rec[h] || '';
+        html += val
+          ? `<td>${escHtml(val)}</td>`
+          : `<td class="empty-cell">（未填寫）</td>`;
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    return html;
   }
 
   function toggleGroup(id) {
