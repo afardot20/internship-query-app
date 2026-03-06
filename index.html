@@ -39,7 +39,7 @@
     }
     .status-bar.error { background: #fff5f5; border-color: #fed7d7; color: #c53030; }
     .status-bar.loading { background: #ebf8ff; border-color: #bee3f8; color: #2b6cb0; }
-    .container { max-width: 1400px; margin: 0 auto; padding: 20px 20px; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
     .search-card {
       background: white;
       border-radius: 10px;
@@ -136,84 +136,7 @@
       color: #2d3748;
     }
     .result-count span { color: #3182ce; }
-    .sort-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: #4a5568;
-    }
-    .sort-row select {
-      padding: 6px 10px;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 6px;
-      font-size: 12px;
-      font-family: inherit;
-      background: #f7fafc;
-    }
-    .table-wrap {
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    thead th {
-      background: #2b6cb0;
-      color: white;
-      padding: 10px 12px;
-      text-align: left;
-      white-space: nowrap;
-      font-weight: 600;
-      cursor: pointer;
-      user-select: none;
-      position: sticky;
-      top: 0;
-    }
-    thead th:hover { background: #2c5282; }
-    thead th .sort-icon { margin-left: 4px; opacity: 0.7; font-size: 11px; }
-    tbody tr:nth-child(even) { background: #f7fafc; }
-    tbody tr:hover { background: #ebf8ff; }
-    tbody td {
-      padding: 9px 12px;
-      border-bottom: 1px solid #e2e8f0;
-      vertical-align: top;
-    }
-    /* 固定欄位寬度 */
-    .col-no { width: 40px; text-align: center; color: #718096; font-size: 12px; }
-    .col-time { white-space: nowrap; min-width: 130px; }
-    .col-region { white-space: nowrap; min-width: 55px; }
-    .col-store-code { white-space: nowrap; min-width: 80px; }
-    .col-store-name { white-space: nowrap; min-width: 180px; }
-    .col-emp-code { white-space: nowrap; min-width: 80px; }
-    .col-name { white-space: nowrap; min-width: 70px; }
-    .col-long { min-width: 160px; max-width: 260px; }
-    .col-short { white-space: nowrap; min-width: 60px; }
-    .text-truncate {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .text-truncate.expanded {
-      display: block;
-      -webkit-line-clamp: unset;
-    }
-    .expand-btn {
-      color: #3182ce;
-      cursor: pointer;
-      font-size: 11px;
-      margin-top: 3px;
-      display: inline-block;
-    }
-    .expand-btn:hover { text-decoration: underline; }
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
-      color: #a0aec0;
-    }
-    .empty-state .icon { font-size: 40px; margin-bottom: 12px; }
+    .last-update { font-size: 11px; color: #718096; }
     .spinner {
       display: inline-block;
       width: 16px;
@@ -226,7 +149,167 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     .highlight { background: #fef08a; border-radius: 2px; padding: 0 1px; }
-    .last-update { font-size: 11px; color: #718096; margin-left: auto; }
+
+    /* ===== 員工整合視圖 ===== */
+    .emp-list { padding: 0; }
+    .emp-row { border-bottom: 1px solid #e2e8f0; }
+    .emp-row:last-child { border-bottom: none; }
+
+    .emp-summary {
+      display: flex;
+      align-items: center;
+      padding: 14px 20px;
+      cursor: pointer;
+      transition: background 0.15s;
+      gap: 12px;
+      user-select: none;
+    }
+    .emp-summary:hover { background: #ebf8ff; }
+    .emp-summary.expanded { background: #ebf8ff; border-bottom: 1px solid #bee3f8; }
+
+    .emp-toggle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      transition: transform 0.2s, background 0.2s;
+      color: #4a5568;
+    }
+    .emp-summary.expanded .emp-toggle {
+      transform: rotate(90deg);
+      background: #3182ce;
+      color: white;
+    }
+
+    .emp-code-badge {
+      background: #2b6cb0;
+      color: white;
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      min-width: 72px;
+      text-align: center;
+    }
+
+    .emp-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a202c;
+      flex-shrink: 0;
+      min-width: 80px;
+    }
+
+    .emp-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      flex: 1;
+    }
+
+    .emp-tag {
+      background: #f0f4f8;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 12px;
+      color: #4a5568;
+    }
+
+    .emp-count-badge {
+      background: #e6fffa;
+      border: 1px solid #b2f5ea;
+      color: #276749;
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    /* 詳細記錄區域 */
+    .emp-detail { display: none; background: #f7fafc; }
+    .emp-detail.open { display: block; }
+
+    .detail-header {
+      padding: 10px 20px 6px 62px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #718096;
+      letter-spacing: 0.5px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .detail-records { padding: 0 20px 16px 62px; }
+
+    .detail-record {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .detail-record:last-child { margin-bottom: 0; }
+
+    .record-title-bar {
+      background: #2b6cb0;
+      color: white;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .record-title-bar .rec-time {
+      opacity: 0.8;
+      font-weight: 400;
+      font-size: 12px;
+    }
+
+    .record-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+
+    .record-field {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f0f4f8;
+      border-right: 1px solid #f0f4f8;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #718096;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .field-value {
+      font-size: 13px;
+      color: #2d3748;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+    .field-value.empty { color: #a0aec0; font-style: italic; }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #a0aec0;
+    }
+    .empty-state .icon { font-size: 40px; margin-bottom: 12px; }
   </style>
 </head>
 <body>
@@ -235,7 +318,7 @@
   <div class="icon">📋</div>
   <div>
     <h1>實習門市表單查詢系統</h1>
-    <p>即時讀取 Google Sheets 雲端資料・支援多條件篩選與排序</p>
+    <p>即時讀取 Google Sheets 雲端資料・依員工整合顯示・支援多條件篩選</p>
   </div>
 </header>
 
@@ -287,46 +370,25 @@
 
   <div class="result-card">
     <div class="result-header">
-      <div class="result-count">查詢結果：<span id="resultCount">0</span> 筆</div>
-      <div class="sort-row">
-        排序：
-        <select id="sortField" onchange="doSearch()">
-          <option value="">依原始順序</option>
-        </select>
-        <select id="sortDir" onchange="doSearch()">
-          <option value="asc">升冪 ▲</option>
-          <option value="desc">降冪 ▼</option>
-        </select>
+      <div class="result-count">
+        共 <span id="empCount">0</span> 位員工・<span id="resultCount">0</span> 筆記錄
       </div>
     </div>
-    <div class="table-wrap">
-      <table id="dataTable">
-        <thead id="tableHead"></thead>
-        <tbody id="tableBody">
-          <tr><td colspan="20" class="empty-state"><div class="icon">⏳</div>資料載入中...</td></tr>
-        </tbody>
-      </table>
+    <div class="emp-list" id="empList">
+      <div class="empty-state"><div class="icon">⏳</div>資料載入中...</div>
     </div>
   </div>
 </div>
 
 <script>
+  const SHEET_ID = '1T8O2HBsvjTvoskksfwavFkwl1hXZTEailxdeqPlBiB8';
+  const GID = '299300186';
+
   let allData = [];
   let headers = [];
   let filteredData = [];
 
-  // 欄位 class 對應
-  const colClasses = {
-    0: 'col-time',
-    1: 'col-region',
-    2: 'col-store-code',
-    3: 'col-store-name',
-    4: 'col-emp-code',
-    5: 'col-name',
-  };
-
-  const SHEET_ID = '1T8O2HBsvjTvoskksfwavFkwl1hXZTEailxdeqPlBiB8';
-  const GID = '299300186';
+  const COL = { TIME: 0, REGION: 1, STORE_CODE: 2, STORE_NAME: 3, EMP_CODE: 4, EMP_NAME: 5 };
 
   function parseCSV(text) {
     const lines = text.split(/\r?\n/);
@@ -334,8 +396,7 @@
     for (let i = 0; i < lines.length; i++) {
       if (!lines[i].trim()) continue;
       const row = [];
-      let cur = '';
-      let inQuote = false;
+      let cur = '', inQuote = false;
       for (let j = 0; j < lines[i].length; j++) {
         const ch = lines[i][j];
         if (ch === '"') {
@@ -343,9 +404,7 @@
           else { inQuote = !inQuote; }
         } else if (ch === ',' && !inQuote) {
           row.push(cur); cur = '';
-        } else {
-          cur += ch;
-        }
+        } else { cur += ch; }
       }
       row.push(cur);
       result.push(row);
@@ -354,10 +413,9 @@
   }
 
   async function loadData() {
-    const statusBar = document.getElementById('statusBar');
-    statusBar.className = 'status-bar loading';
-    statusBar.innerHTML = '<span class="spinner"></span> 正在從 Google Sheets 載入最新資料...';
-
+    const sb = document.getElementById('statusBar');
+    sb.className = 'status-bar loading';
+    sb.innerHTML = '<span class="spinner"></span> 正在從 Google Sheets 載入最新資料...';
     try {
       const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GID}&t=${Date.now()}`;
       const resp = await fetch(url);
@@ -371,36 +429,21 @@
         headers.forEach((h, i) => { obj[h] = row[i] !== undefined ? row[i] : ''; });
         return obj;
       });
-
-      buildTableHeader();
       buildFilters();
-      buildSortOptions();
       doSearch();
-
       const now = new Date().toLocaleString('zh-TW');
       document.getElementById('lastUpdate').textContent = `最後更新：${now}`;
-      statusBar.className = 'status-bar';
-      statusBar.innerHTML = `✅ 資料載入完成・共 <strong>${allData.length}</strong> 筆記錄（最後更新：${now}）`;
+      sb.className = 'status-bar';
+      sb.innerHTML = `✅ 資料載入完成・共 <strong>${allData.length}</strong> 筆記錄（最後更新：${now}）`;
     } catch (e) {
-      statusBar.className = 'status-bar error';
-      statusBar.innerHTML = `❌ 載入失敗：${e.message}`;
+      sb.className = 'status-bar error';
+      sb.innerHTML = `❌ 載入失敗：${e.message}。請確認 Google Sheets 已設為「知道連結的人可以檢視」。`;
     }
   }
 
-  function buildTableHeader() {
-    const thead = document.getElementById('tableHead');
-    let html = '<tr><th class="col-no">#</th>';
-    headers.forEach((h, i) => {
-      html += `<th onclick="sortBy(${i})">${h} <span class="sort-icon">⇅</span></th>`;
-    });
-    html += '</tr>';
-    thead.innerHTML = html;
-  }
-
   function buildFilters() {
-    // 月份
     const months = [...new Set(allData.map(r => {
-      const t = r[headers[0]] || '';
+      const t = r[headers[COL.TIME]] || '';
       const m = t.match(/(\d{4})\/(\d{1,2})/);
       return m ? `${m[1]}/${m[2].padStart(2,'0')}` : null;
     }).filter(Boolean))].sort();
@@ -408,19 +451,10 @@
     mSel.innerHTML = '<option value="">全部月份</option>';
     months.forEach(m => mSel.innerHTML += `<option value="${m}">${m}</option>`);
 
-    // 區域
-    const regions = [...new Set(allData.map(r => r[headers[1]] || '').filter(Boolean))].sort();
+    const regions = [...new Set(allData.map(r => r[headers[COL.REGION]] || '').filter(Boolean))].sort();
     const rSel = document.getElementById('filterRegion');
     rSel.innerHTML = '<option value="">全部區域</option>';
     regions.forEach(r => rSel.innerHTML += `<option value="${r}">${r}</option>`);
-  }
-
-  function buildSortOptions() {
-    const sel = document.getElementById('sortField');
-    sel.innerHTML = '<option value="">依原始順序</option>';
-    headers.forEach((h, i) => {
-      sel.innerHTML += `<option value="${i}">${h}</option>`;
-    });
   }
 
   function doSearch() {
@@ -430,132 +464,134 @@
     const region = document.getElementById('filterRegion').value;
     const storeName = document.getElementById('filterStoreName').value.trim().toLowerCase();
     const storeCode = document.getElementById('filterStoreCode').value.trim().toLowerCase();
-    const sortField = document.getElementById('sortField').value;
-    const sortDir = document.getElementById('sortDir').value;
 
     filteredData = allData.filter(row => {
-      const time = row[headers[0]] || '';
-      const rowMonth = (() => {
-        const m = time.match(/(\d{4})\/(\d{1,2})/);
-        return m ? `${m[1]}/${m[2].padStart(2,'0')}` : '';
-      })();
+      const t = row[headers[COL.TIME]] || '';
+      const rowMonth = (() => { const m = t.match(/(\d{4})\/(\d{1,2})/); return m ? `${m[1]}/${m[2].padStart(2,'0')}` : ''; })();
       if (month && rowMonth !== month) return false;
-      if (empCode && !(row[headers[4]] || '').toLowerCase().includes(empCode)) return false;
-      if (name && !(row[headers[5]] || '').toLowerCase().includes(name)) return false;
-      if (region && (row[headers[1]] || '') !== region) return false;
-      if (storeName && !(row[headers[3]] || '').toLowerCase().includes(storeName)) return false;
-      if (storeCode && !(row[headers[2]] || '').toLowerCase().includes(storeCode)) return false;
+      if (empCode && !(row[headers[COL.EMP_CODE]] || '').toLowerCase().includes(empCode)) return false;
+      if (name && !(row[headers[COL.EMP_NAME]] || '').toLowerCase().includes(name)) return false;
+      if (region && (row[headers[COL.REGION]] || '') !== region) return false;
+      if (storeName && !(row[headers[COL.STORE_NAME]] || '').toLowerCase().includes(storeName)) return false;
+      if (storeCode && !(row[headers[COL.STORE_CODE]] || '').toLowerCase().includes(storeCode)) return false;
       return true;
     });
 
-    if (sortField !== '') {
-      const idx = parseInt(sortField);
-      filteredData.sort((a, b) => {
-        const va = a[headers[idx]] || '';
-        const vb = b[headers[idx]] || '';
-        const na = parseFloat(va), nb = parseFloat(vb);
-        const cmp = (!isNaN(na) && !isNaN(nb)) ? na - nb : va.localeCompare(vb, 'zh-TW');
-        return sortDir === 'asc' ? cmp : -cmp;
-      });
-    }
-
-    renderTable(filteredData, name);
+    renderGrouped(filteredData, name);
     document.getElementById('resultCount').textContent = filteredData.length;
   }
 
-  function renderTable(data, highlight) {
-    const tbody = document.getElementById('tableBody');
+  function renderGrouped(data, highlight) {
+    const container = document.getElementById('empList');
     if (data.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="${headers.length + 1}">
-        <div class="empty-state"><div class="icon">🔍</div>查無符合條件的資料</div>
-      </td></tr>`;
+      container.innerHTML = `<div class="empty-state"><div class="icon">🔍</div>查無符合條件的資料</div>`;
+      document.getElementById('empCount').textContent = 0;
       return;
     }
 
-    const longCols = new Set();
-    headers.forEach((h, i) => { if (i >= 6) longCols.add(i); });
+    // 依員工代號分組（保留首次出現順序）
+    const groups = new Map();
+    data.forEach(row => {
+      const code = row[headers[COL.EMP_CODE]] || '（無代號）';
+      if (!groups.has(code)) {
+        groups.set(code, {
+          empCode: code,
+          empName: row[headers[COL.EMP_NAME]] || '',
+          region: row[headers[COL.REGION]] || '',
+          storeCode: row[headers[COL.STORE_CODE]] || '',
+          storeName: row[headers[COL.STORE_NAME]] || '',
+          records: []
+        });
+      }
+      groups.get(code).records.push(row);
+    });
+
+    document.getElementById('empCount').textContent = groups.size;
 
     let html = '';
-    data.forEach((row, ri) => {
-      html += `<tr>`;
-      html += `<td class="col-no">${ri + 1}</td>`;
-      headers.forEach((h, ci) => {
-        const val = row[h] || '';
-        const cls = colClasses[ci] || (longCols.has(ci) ? 'col-long' : 'col-short');
-        let display = val;
-
-        // 高亮姓名
-        if (highlight && ci === 5 && val.toLowerCase().includes(highlight.toLowerCase())) {
-          const re = new RegExp(`(${highlight.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
-          display = val.replace(re, '<mark class="highlight">$1</mark>');
-        }
-
-        if (longCols.has(ci) && val.length > 30) {
-          const id = `cell-${ri}-${ci}`;
-          html += `<td class="${cls}">
-            <div class="text-truncate" id="${id}">${display}</div>
-            <span class="expand-btn" onclick="toggleExpand('${id}', this)">展開 ▼</span>
-          </td>`;
-        } else {
-          html += `<td class="${cls}">${display}</td>`;
-        }
-      });
-      html += `</tr>`;
+    let gi = 0;
+    groups.forEach((g) => {
+      const id = `grp${gi++}`;
+      const cnt = g.records.length;
+      let nameHtml = escHtml(g.empName);
+      if (highlight && g.empName.toLowerCase().includes(highlight)) {
+        const re = new RegExp(`(${highlight.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+        nameHtml = escHtml(g.empName).replace(re, '<mark class="highlight">$1</mark>');
+      }
+      html += `
+      <div class="emp-row" id="${id}">
+        <div class="emp-summary" onclick="toggleGroup('${id}')">
+          <div class="emp-toggle">▶</div>
+          <div class="emp-code-badge">${escHtml(g.empCode)}</div>
+          <div class="emp-name">${nameHtml}</div>
+          <div class="emp-meta">
+            ${g.region ? `<span class="emp-tag">🗺️ ${escHtml(g.region)}</span>` : ''}
+            ${g.storeCode ? `<span class="emp-tag">🔢 ${escHtml(g.storeCode)}</span>` : ''}
+            ${g.storeName ? `<span class="emp-tag">🏪 ${escHtml(g.storeName)}</span>` : ''}
+          </div>
+          <div class="emp-count-badge">📚 ${cnt} 次課程記錄</div>
+        </div>
+        <div class="emp-detail" id="${id}-detail">
+          <div class="detail-header">詳細記錄（共 ${cnt} 筆）</div>
+          <div class="detail-records">
+            ${g.records.map((rec, ri) => renderRecord(rec, ri + 1)).join('')}
+          </div>
+        </div>
+      </div>`;
     });
-    tbody.innerHTML = html;
+    container.innerHTML = html;
   }
 
-  function toggleExpand(id, btn) {
-    const el = document.getElementById(id);
-    if (el.classList.contains('expanded')) {
-      el.classList.remove('expanded');
-      btn.textContent = '展開 ▼';
-    } else {
-      el.classList.add('expanded');
-      btn.textContent = '收合 ▲';
-    }
+  function renderRecord(row, idx) {
+    const time = row[headers[COL.TIME]] || '';
+    const fieldsHtml = headers.map(h => {
+      const val = row[h] || '';
+      return `<div class="record-field">
+        <div class="field-label">${escHtml(h)}</div>
+        <div class="field-value${val ? '' : ' empty'}">${val ? escHtml(val) : '（未填寫）'}</div>
+      </div>`;
+    }).join('');
+    return `<div class="detail-record">
+      <div class="record-title-bar">
+        <span>📝 第 ${idx} 筆</span>
+        <span class="rec-time">${escHtml(time)}</span>
+      </div>
+      <div class="record-fields">${fieldsHtml}</div>
+    </div>`;
   }
 
-  function sortBy(colIdx) {
-    const sel = document.getElementById('sortField');
-    const dirSel = document.getElementById('sortDir');
-    if (sel.value === String(colIdx)) {
-      dirSel.value = dirSel.value === 'asc' ? 'desc' : 'asc';
-    } else {
-      sel.value = String(colIdx);
-      dirSel.value = 'asc';
-    }
-    doSearch();
+  function toggleGroup(id) {
+    const summary = document.querySelector(`#${id} .emp-summary`);
+    const detail = document.getElementById(`${id}-detail`);
+    const isOpen = detail.classList.contains('open');
+    detail.classList.toggle('open', !isOpen);
+    summary.classList.toggle('expanded', !isOpen);
+  }
+
+  function escHtml(str) {
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
   function doReset() {
-    document.getElementById('filterMonth').value = '';
-    document.getElementById('filterEmpCode').value = '';
-    document.getElementById('filterName').value = '';
+    ['filterMonth','filterEmpCode','filterName','filterStoreName','filterStoreCode'].forEach(id => {
+      const el = document.getElementById(id);
+      el.tagName === 'SELECT' ? (el.value = '') : (el.value = '');
+    });
     document.getElementById('filterRegion').value = '';
-    document.getElementById('filterStoreName').value = '';
-    document.getElementById('filterStoreCode').value = '';
-    document.getElementById('sortField').value = '';
-    document.getElementById('sortDir').value = 'asc';
     doSearch();
   }
 
   function exportCSV() {
     if (filteredData.length === 0) { alert('沒有資料可匯出'); return; }
-    const rows = [headers, ...filteredData.map(r => headers.map(h => `"${(r[h] || '').replace(/"/g,'""')}"` ))];
-    const bom = '\uFEFF';
-    const csv = bom + rows.map(r => r.join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const rows = [headers, ...filteredData.map(r => headers.map(h => `"${(r[h]||'').replace(/"/g,'""')}"` ))];
+    const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
     a.download = `實習門市查詢結果_${new Date().toLocaleDateString('zh-TW').replace(/\//g,'-')}.csv`;
     a.click();
   }
 
-  // 頁面載入時自動讀取資料
   loadData();
-
-  // 每 5 分鐘自動重新載入
   setInterval(loadData, 5 * 60 * 1000);
 </script>
 </body>
