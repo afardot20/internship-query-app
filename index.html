@@ -583,24 +583,23 @@
   }
 
   function renderDetailTable(records) {
-    // 橫向表格：第一欄為欄位名稱（固定），往右每一欄為一筆記錄
+    // 橫向表格：欄位名稱固定在上方（表頭），左側第一欄為次數（固定），每筆記錄為一列
     let html = '<table class="detail-table">';
 
-    // 表頭列：欄位標籤 + 各筆記錄標籤
+    // 表頭列：次數標籤 + 各欄位名稱
     html += '<thead><tr>';
-    html += '<th class="col-label">欄位</th>';
-    records.forEach((rec, i) => {
-      const time = rec[headers[COL.TIME]] || '';
-      html += `<th class="col-rec">📝 第 ${i + 1} 筆<br><span style="font-weight:400;font-size:11px;opacity:0.85">${escHtml(time)}</span></th>`;
+    html += '<th class="col-label">次數</th>';
+    headers.forEach(h => {
+      html += `<th class="col-rec">${escHtml(h)}</th>`;
     });
     html += '</tr></thead>';
 
-    // 資料列：每一行為一個欄位
+    // 資料列：每一列為一筆記錄
     html += '<tbody>';
-    headers.forEach(h => {
+    records.forEach((rec, i) => {
       html += '<tr>';
-      html += `<td class="col-label">${escHtml(h)}</td>`;
-      records.forEach(rec => {
+      html += `<td class="col-label">📝 第 ${i + 1} 筆</td>`;
+      headers.forEach(h => {
         const val = rec[h] || '';
         html += val
           ? `<td>${escHtml(val)}</td>`
